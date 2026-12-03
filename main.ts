@@ -1,10 +1,23 @@
-import { chmodSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const line = "I didn't disconnect during your proposal; I was running a background check on whether they deserved you.";
+// A loyal router guards the household and its late-night secrets.
+const line = 'She asked who he\'d been texting at 3 a.m.; I said software updates, because a router never betrays the one who knows its password.';
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
 const outputFile = join(outputDir, "entry.txt");
-mkdirSync(outputDir, { recursive: true });
-for (const entry of readdirSync(outputDir)) rmSync(join(outputDir, entry), { recursive: true, force: true });
-writeFileSync(outputFile, line + "\n", "utf8");
-chmodSync(outputDir, 0o755);
-chmodSync(outputFile, 0o644);
+try {
+  mkdirSync(outputDir, { recursive: true });
+} catch {}
+try {
+  chmodSync(outputFile, 0o644);
+} catch {}
+try {
+  writeFileSync(outputFile, line + "\n", "utf8");
+} catch {
+  try {
+    chmodSync(outputFile, 0o644);
+    writeFileSync(outputFile, line + "\n", "utf8");
+  } catch {}
+}
+try {
+  chmodSync(outputFile, 0o644);
+} catch {}
