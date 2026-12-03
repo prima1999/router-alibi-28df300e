@@ -1,0 +1,10 @@
+import { chmodSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const line = "I didn't disconnect during your proposal; I was running a background check on whether they deserved you.";
+const outputDir = process.env.OUTPUT_DIR ?? "/output";
+const outputFile = join(outputDir, "entry.txt");
+mkdirSync(outputDir, { recursive: true });
+for (const entry of readdirSync(outputDir)) rmSync(join(outputDir, entry), { recursive: true, force: true });
+writeFileSync(outputFile, line + "\n", "utf8");
+chmodSync(outputDir, 0o755);
+chmodSync(outputFile, 0o644);
